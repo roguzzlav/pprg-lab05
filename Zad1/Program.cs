@@ -12,7 +12,17 @@ class Program
         Console.WriteLine("\nSuma: "+ObliczSume(zlotoWTurach));
         Console.WriteLine("Średnia: "+ObliczSrednia(zlotoWTurach));
         Console.WriteLine("Maksimum: "+ZnajdzMaksimum(zlotoWTurach));
+        
+        int[,] mapa =
+        {
+            {5, 0, 12, 3},
+            {8, 15, 2, 0},
+            {4, 7, 20, 6}
+        };
 
+        string mapaTekst = "Mapa ("+mapa.GetLength(0)+" x "+mapa.GetLength(1)+")";
+        WypiszNaglowek(mapaTekst);
+        WypiszDane(mapa);
 
     }
 
@@ -26,6 +36,18 @@ class Program
         foreach (int item in dane)
         {
             Console.Write(item+" ");
+        }
+    }
+
+    static void WypiszDane(int[,] dane)
+    {
+        for (int i = 0; i < dane.GetLength(0); i++)
+        {
+            for (int k = 0; k < dane.GetLength(1); k++)
+            {
+                Console.Write(dane[i, k]+" ");
+            }
+            Console.WriteLine();
         }
     }
 
