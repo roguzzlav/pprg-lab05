@@ -24,6 +24,10 @@ class Program
         WypiszNaglowek(mapaTekst);
         WypiszDane(mapa);
 
+        Console.WriteLine("Przed sortowaniem: ");
+        WypiszDane(KopiujTablice(zlotoWTurach));
+
+
     }
 
     static void WypiszNaglowek(string tekst)
@@ -78,5 +82,11 @@ class Program
         }
 
         return max;
+    }
+
+    static int[] KopiujTablice(int[] dane)
+    {
+        int[] kopia = dane;
+        return kopia;
     }
 }
