@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 class Program
 {
     static void Main(string[] args)
@@ -7,6 +8,12 @@ class Program
         string tekst = "Raport z Zadania 1:";
         WypiszNaglowek(tekst);
         WypiszDane(zlotoWTurach);
+
+        Console.WriteLine("\nSuma: "+ObliczSume(zlotoWTurach));
+        Console.WriteLine("Średnia: "+ObliczSrednia(zlotoWTurach));
+        Console.WriteLine("Maksimum: "+ZnajdzMaksimum(zlotoWTurach));
+
+
     }
 
     static void WypiszNaglowek(string tekst)
@@ -20,5 +27,34 @@ class Program
         {
             Console.Write(item+" ");
         }
+    }
+
+    static int ObliczSume(int[] dane)
+    {
+        int suma=0;
+        foreach (int item in dane)
+        {
+            suma+=item;
+        }
+        return suma;
+    }
+
+    static double ObliczSrednia(int[] dane)
+    {
+        double srednia;
+        srednia = (double)ObliczSume(dane)/dane.Length;
+        return srednia;
+    }
+
+    static int ZnajdzMaksimum(int[] dane)
+    {
+        int max = -1;
+        foreach (int item in dane)
+        {
+            if(item>max)
+                max = item;
+        }
+
+        return max;
     }
 }
