@@ -22,15 +22,24 @@
         WypiszNaglowek(mapaTekst);
         WypiszDane(mapa);
 
+        Console.WriteLine("Sortowanie bąbelkowe");
         string beforeSort = "Przed sortowaniem: ";
         WypiszNaglowek(beforeSort);
-        int[] kopia = KopiujTablice(zlotoWTurach);
-        WypiszDane(kopia);
-        SortowanieBabelkowe(kopia);
+        int[] kopiaBabelkowe = KopiujTablice(zlotoWTurach);
+        WypiszDane(kopiaBabelkowe);
+        SortowanieBabelkowe(kopiaBabelkowe);
         string afterSort = "\nPo sortowaniu:";
         WypiszNaglowek(afterSort);
-        WypiszDane(kopia);
+        WypiszDane(kopiaBabelkowe);
+        Console.WriteLine();
+        Console.WriteLine();
 
+        WypiszNaglowek("Sortowanie przez wybieranie \nPrzed sortowaniem:");
+        int[] kopiaWybor = KopiujTablice(zlotoWTurach);
+        WypiszDane(kopiaWybor);
+        WypiszNaglowek("\nPo sortowaniu:");
+        SortowaniePrzezWybieranie(kopiaWybor);
+        WypiszDane(kopiaWybor);
     }
 
     static void WypiszNaglowek(string tekst)
@@ -112,6 +121,24 @@
                     dane[j+1] = zamiana;
                 }
             }
+        }
+    }
+
+    static void SortowaniePrzezWybieranie(int[] dane)
+    {
+        int dlugosc = dane.Length;
+        for (int i = 0; i < dlugosc - 1; i++)
+        {
+            int indeksMin = i;
+            for (int j = i + 1; j < dlugosc; j++)
+            {
+                if(dane[j] < dane[indeksMin])
+                    indeksMin = j;
+            }
+            int zamiana;
+            zamiana = dane[i];
+            dane[i] = dane[indeksMin];
+            dane[indeksMin] = zamiana;
         }
     }
 }
