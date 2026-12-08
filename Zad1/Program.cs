@@ -1,6 +1,4 @@
-﻿using System;
-using System.Diagnostics.CodeAnalysis;
-class Program
+﻿class Program
 {
     static void Main(string[] args)
     {
@@ -24,9 +22,14 @@ class Program
         WypiszNaglowek(mapaTekst);
         WypiszDane(mapa);
 
-        Console.WriteLine("Przed sortowaniem: ");
-        WypiszDane(KopiujTablice(zlotoWTurach));
-
+        string beforeSort = "Przed sortowaniem: ";
+        WypiszNaglowek(beforeSort);
+        int[] kopia = KopiujTablice(zlotoWTurach);
+        WypiszDane(kopia);
+        SortowanieBabelkowe(kopia);
+        string afterSort = "\nPo sortowaniu:";
+        WypiszNaglowek(afterSort);
+        WypiszDane(kopia);
 
     }
 
@@ -86,7 +89,29 @@ class Program
 
     static int[] KopiujTablice(int[] dane)
     {
-        int[] kopia = dane;
+        int[] kopia = new int[dane.Length];
+        for (int i = 0; i < dane.Length; i++)
+        {
+            kopia[i] = dane[i];
+        }
         return kopia;
+    }
+
+    static void SortowanieBabelkowe(int[] dane)
+    {
+        int dlugosc = dane.Length;
+        for (int i = 0; i < dlugosc - 1; i++)
+        {
+            for (int j = 0; j < dlugosc - 1 - i; j++)
+            {
+                if (dane[j] > dane[j+1])
+                {
+                    int zamiana;
+                    zamiana = dane[j];
+                    dane[j] = dane[j+1];
+                    dane[j+1] = zamiana;
+                }
+            }
+        }
     }
 }
