@@ -40,6 +40,30 @@
         WypiszNaglowek("\nPo sortowaniu:");
         SortowaniePrzezWybieranie(kopiaWybor);
         WypiszDane(kopiaWybor);
+        Console.WriteLine();
+        int[,] dodatkowaMapa =
+        {
+            {1, 2, 3 , 4},
+            {5, 6, 7, 8},
+            {9, 10, 11, 12}
+        };
+
+        WypiszNaglowek("Mapa po transpozycji: ("+mapa.GetLength(1)+" x "+mapa.GetLength(0)+")");
+        int[,] mapaPoTranspozycji = Transponuj(mapa);
+        WypiszDane(mapaPoTranspozycji);
+        Console.WriteLine();
+
+        WypiszNaglowek(mapaTekst);
+        WypiszDane(mapa);
+        Console.WriteLine();
+
+        WypiszNaglowek("Dodatkowa mapa ("+dodatkowaMapa.GetLength(0)+" x "+dodatkowaMapa.GetLength(1)+")");
+        WypiszDane(dodatkowaMapa);
+        Console.WriteLine();
+
+        WypiszNaglowek("Suma macierzy: ("+mapa.GetLength(0)+" x "+mapa.GetLength(1)+")");
+        int[,] zsumowanyMacierz = DodajMacierze(mapa, dodatkowaMapa);
+        WypiszDane(zsumowanyMacierz);
     }
 
     static void WypiszNaglowek(string tekst)
@@ -140,5 +164,46 @@
             dane[i] = dane[indeksMin];
             dane[indeksMin] = zamiana;
         }
+    }
+
+    static int[,] Transponuj(int[,] dane)
+    {
+        int wiersze = dane.GetLength(0);
+        int kolumny = dane.GetLength(1);
+        int[,] transpozycja = new int[kolumny, wiersze];
+
+        for (int i = 0; i < wiersze; i++)
+        {
+            for (int j = 0; j < kolumny; j++)
+            {
+                transpozycja[j, i] = dane[i, j];
+            }
+        }
+
+        return transpozycja;
+    }
+
+    static int[,] DodajMacierze(int[,] a, int[,] b)
+    {
+        int wierszeA = a.GetLength(0);
+        int kolumnyA = a.GetLength(1);
+        int wierszeB = b.GetLength(0);
+        int kolumnyB = b.GetLength(1);
+
+        if(wierszeA != wierszeB || kolumnyA != kolumnyB)
+        {
+            throw new ArgumentException("Wymiary obu macierzy nie są takie same");
+        }
+
+        int[,] zsumowanyMacierz = new int[wierszeA, kolumnyA];
+        for (int i = 0; i < wierszeA; i++)
+        {
+            for (int j = 0; j < kolumnyA; j++)
+            {
+                zsumowanyMacierz[i, j] = a[i, j] + b[i, j];
+            }
+        }
+
+        return zsumowanyMacierz;
     }
 }
